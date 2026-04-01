@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ASHMART — Premium Supermarket</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <span class="logo">ASH<span>MART</span></span>
+  <ul class="nav-links">
+    <li><a href="#categories">Categories</a></li>
+    <li><a href="#featured">Products</a></li>
+    <li><a href="#pos">Quick Buy</a></li>
+    <li><a href="#deals">Offers</a></li>
+  </ul>
+  <div class="nav-actions">
+    <button class="cart-btn" onclick="document.getElementById('pos').scrollIntoView({behavior:'smooth'})">
+      Cart <span class="cart-count" id="navCount">0</span>
+    </button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-bg"></div>
+  <div class="hero-content">
+    <span class="hero-tag">Premium Supermarket Experience</span>
+    <h1 class="hero-title">Where Quality<br><em>Meets</em> Luxury</h1>
+    <p class="hero-sub">Curated fashion, fresh produce, premium electronics & more —<br>all under one extraordinary roof.</p>
+    <div class="hero-cta">
+      <a href="#featured" class="btn-primary">Shop Now</a>
+      <a href="#categories" class="btn-outline">Explore Categories</a>
+    </div>
+  </div>
+  <div class="scroll-indicator">
+    <span>Scroll</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="strip">
+  <div class="strip-track" id="marqueeTrack">
+    <span>Fresh Produce</span>
+    <span>Designer Clothing</span>
+    <span>Electronics</span>
+    <span>Home Essentials</span>
+    <span>Organic Foods</span>
+    <span>Luxury Cosmetics</span>
+    <span>Fresh Bakery</span>
+    <span>Smart Devices</span>
+    <span>Fresh Produce</span>
+    <span>Designer Clothing</span>
+    <span>Electronics</span>
+    <span>Home Essentials</span>
+    <span>Organic Foods</span>
+    <span>Luxury Cosmetics</span>
+    <span>Fresh Bakery</span>
+    <span>Smart Devices</span>
+  </div>
+</div>
+
+<!-- CATEGORIES -->
+<section class="categories" id="categories">
+  <p class="section-label" style="color:var(--gold)">Browse</p>
+  <h2 class="section-title" style="color:var(--black)">Our <em style="font-style:italic;color:var(--gold)">Collections</em></h2>
+  <div class="cat-grid">
+    <div class="cat-card">
+      <img src="https://images.unsplash.com/photo-1488459716781-31db52582fe9?w=600&q=80" alt="Fresh Produce">
+      <div class="cat-info">
+        <p class="cat-name">Fresh Produce</p>
+        <p class="cat-count">120+ Items Available</p>
+      </div>
+    </div>
+    <div class="cat-card">
+      <img src="https://images.unsplash.com/photo-1567401893414-76b7b1e5a7a5?w=600&q=80" alt="Fashion">
+      <div class="cat-info">
+        <p class="cat-name">Fashion & Dresses</p>
+        <p class="cat-count">300+ Items Available</p>
+      </div>
+    </div>
+    <div class="cat-card">
+      <img src="https://images.unsplash.com/photo-1526170375885-4d8ecf77b99f?w=600&q=80" alt="Electronics">
+      <div class="cat-info">
+        <p class="cat-name">Electronics</p>
+        <p class="cat-count">80+ Items Available</p>
+      </div>
+    </div>
+    <div class="cat-card">
+      <img src="https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=600&q=80" alt="Home">
+      <div class="cat-info">
+        <p class="cat-name">Home & Living</p>
+        <p class="cat-count">200+ Items Available</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURED PRODUCTS -->
+<section class="featured" id="featured">
+  <div class="prod-header">
+    <div>
+      <p class="section-label">Curated Selection</p>
+      <h2 class="section-title">Featured <em style="font-style:italic;color:var(--gold)">Products</em></h2>
+    </div>
+  </div>
+  <div class="filter-tabs">
+    <button class="tab active" onclick="filterProducts('all',this)">All</button>
+    <button class="tab" onclick="filterProducts('food',this)">Food</button>
+    <button class="tab" onclick="filterProducts('fashion',this)">Fashion</button>
+    <button class="tab" onclick="filterProducts('electronics',this)">Electronics</button>
+    <button class="tab" onclick="filterProducts('home',this)">Home</button>
+  </div>
+  <div class="prod-grid" id="productGrid" style="margin-top:1.5rem"></div>
+</section>
+
+<!-- BANNER -->
+<div class="banner">
+  <div class="banner-bg"></div>
+  <div class="banner-overlay"></div>
+  <div class="banner-content">
+    <p class="banner-tag">Limited Time Offer</p>
+    <h2 class="banner-title">Up to 40% Off<br>Fresh Arrivals</h2>
+    <p class="banner-sub">Exclusive discounts on our newest fashion and electronics collection. This week only.</p>
+    <a href="#pos" class="btn-primary">Shop the Sale</a>
+  </div>
+</div>
+
+<!-- POS SECTION -->
+<section class="pos-section" id="pos">
+  <div class="pos-container">
+    <div>
+      <p class="section-label" style="color:var(--gold)">Quick Purchase</p>
+      <h2 class="pos-title">Point of Sale<br><em style="font-style:italic;font-family:'Cormorant Garamond',serif">Terminal</em></h2>
+      <p class="pos-sub">Select items below to add them to your cart and proceed to checkout.</p>
+      <div class="pos-products" id="posGrid"></div>
+    </div>
+    <!-- CART -->
+    <div class="cart-panel">
+      <div class="cart-header">
+        <span class="cart-title">Your Cart</span>
+        <button class="clear-btn" onclick="clearCart()">Clear All</button>
+      </div>
+      <div class="cart-items" id="cartItems">
+        <div class="empty-cart" id="emptyMsg">No items yet. Start shopping ↑</div>
+      </div>
+      <div class="cart-summary">
+        <div class="summary-row"><span>Subtotal</span><span id="subtotal">GH₵ 0.00</span></div>
+        <div class="summary-row"><span>Tax (12.5%)</span><span id="tax">GH₵ 0.00</span></div>
+        <div class="summary-total"><span>Total</span><span id="total">GH₵ 0.00</span></div>
+        <button class="checkout-btn" onclick="checkout()">Proceed to Checkout</button>
+        <div class="payment-methods">
+          <span class="pay-badge">Cash</span>
+          <span class="pay-badge">Mobile Money</span>
+          <span class="pay-badge">Card</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DEALS -->
+<section class="deals" id="deals">
+  <p class="section-label">Special Offers</p>
+  <h2 class="section-title">Today's <em style="font-style:italic;color:var(--gold)">Deals</em></h2>
+  <div class="deals-grid">
+    <div class="deal-card">
+      <img src="https://images.unsplash.com/photo-1490645935967-10de6ba17061?w=700&q=80" alt="Fresh Food Deal">
+      <div class="deal-info">
+        <span class="deal-off">30% Off</span>
+        <h3 class="deal-name">Organic Produce Bundle</h3>
+        <p class="deal-desc">Fresh seasonal fruits and vegetables sourced directly from local farms. Nutritious and delicious.</p>
+        <p class="deal-timer">⏱ Ends in 2 days</p>
+      </div>
+    </div>
+    <div class="deal-card">
+      <img src="https://images.unsplash.com/photo-1445205170230-053b83016050?w=700&q=80" alt="Fashion Deal">
+      <div class="deal-info">
+        <span class="deal-off">40% Off</span>
+        <h3 class="deal-name">Summer Dress Collection</h3>
+        <p class="deal-desc">Elegant evening gowns to casual sundresses. Premium fabric, tailored to perfection.</p>
+        <p class="deal-timer">⏱ Ends in 5 days</p>
+      </div>
+    </div>
+    <div class="deal-card">
+      <img src="https://images.unsplash.com/photo-1498049794561-7780e7231661?w=700&q=80" alt="Tech Deal">
+      <div class="deal-info">
+        <span class="deal-off">25% Off</span>
+        <h3 class="deal-name">Tech Essentials</h3>
+        <p class="deal-desc">Latest smartphones, tablets, and accessories from top global brands at unbeatable prices.</p>
+        <p class="deal-timer">⏱ Ends in 3 days</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials">
+  <p class="section-label">What Customers Say</p>
+  <h2 class="section-title">Trusted by <em style="font-style:italic;color:var(--gold)">Thousands</em></h2>
+  <div class="testi-grid">
+    <div class="testi-card">
+      <div class="testi-stars">★★★★★</div>
+      <p class="testi-text">"The quality of produce here is exceptional. Everything is fresh, beautifully displayed, and the prices are very fair."</p>
+      <p class="testi-name">— Abena K., Kumasi</p>
+    </div>
+    <div class="testi-card">
+      <div class="testi-stars">★★★★★</div>
+      <p class="testi-text">"I found the most stunning dress for my graduation here. The checkout was so smooth and the staff were wonderful."</p>
+      <p class="testi-name">— Efua M., Accra</p>
+    </div>
+    <div class="testi-card">
+      <div class="testi-stars">★★★★★</div>
+      <p class="testi-text">"Best electronics selection in the region. Got my new laptop at a great price and the POS system made buying effortless."</p>
+      <p class="testi-name">— Kofi A., KNUST</p>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <span class="logo">ASH<span>MART</span></span>
+      <p>A premium supermarket experience bringing you the finest in fashion, food, electronics, and home essentials.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Shop</h4>
+      <ul>
+        <li>Fresh Produce</li>
+        <li>Fashion & Dresses</li>
+        <li>Electronics</li>
+        <li>Home & Living</li>
+        <li>Beauty & Care</li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Services</h4>
+      <ul>
+        <li>Home Delivery</li>
+        <li>Click & Collect</li>
+        <li>Loyalty Program</li>
+        <li>Gift Cards</li>
+        <li>Bulk Orders</li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Admin</h4>
+      <ul>
+        <li><a href="admin.html" style="color:var(--mb-gray);text-decoration:none;">Admin Panel</a></li>
+        <li><a href="checkout.html" style="color:var(--mb-gray);text-decoration:none;">Checkout</a></li>
+        <li>About Us</li>
+        <li>Careers</li>
+        <li>Contact</li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2025 ASHMART. All rights reserved.</span>
+    <span>Privacy Policy · Terms of Use</span>
+  </div>
+</footer>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modal" onclick="if(event.target===this)closeModal()">
+  <div class="modal" id="modalContent">
+    <img id="modalImg" src="" alt="">
+    <div class="modal-info">
+      <button class="modal-close" onclick="closeModal()">✕</button>
+      <p class="modal-cat" id="modalCat"></p>
+      <h2 class="modal-name" id="modalName"></h2>
+      <p class="modal-price" id="modalPrice"></p>
+      <p class="modal-desc" id="modalDesc"></p>
+      <button class="modal-add" id="modalAddBtn">Add to Cart</button>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<!-- Backend Modules -->
+<script src="config.js"></script>
+<script src="models/product.model.js"></script>
+<script src="models/order.model.js"></script>
+<script src="models/promotion.model.js"></script>
+<script src="supabase.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

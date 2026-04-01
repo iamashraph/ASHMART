@@ -1,0 +1,1786 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Checkout — ASHMART Premium Supermarket</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<script src="https://js.paystack.co/v1/inline.js"></script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+
+:root{
+  --mb-black:#000000;
+  --mb-white:#ffffff;
+  --mb-silver:#e8e8e8;
+  --mb-gray:#8c8c8c;
+  --mb-dark:#0d0d0d;
+  --mb-charcoal:#1a1a1a;
+  --mb-accent:#c0c0c0;
+  --mb-gold:#d4af37;
+  --mb-gold-light:#e6c76b;
+  --transition-smooth:all 0.5s cubic-bezier(0.25, 0.1, 0.25, 1);
+  --transition-fast:all 0.3s ease;
+}
+
+body{
+  font-family:'Inter',sans-serif;
+  background:var(--mb-charcoal);
+  color:var(--mb-white);
+  min-height:100vh;
+  -webkit-font-smoothing:antialiased;
+}
+
+/* ===== NAVIGATION ===== */
+nav{
+  background:var(--mb-black);
+  padding:1.5rem 3rem;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  border-bottom:1px solid rgba(255,255,255,0.05);
+}
+
+.logo{
+  font-family:'Playfair Display',serif;
+  font-size:1.5rem;
+  font-weight:500;
+  letter-spacing:0.3em;
+  color:var(--mb-white);
+  text-decoration:none;
+}
+
+.logo span{
+  font-weight:400;
+  color:var(--mb-gold);
+}
+
+.nav-link{
+  font-size:0.7rem;
+  letter-spacing:0.2em;
+  text-transform:uppercase;
+  color:rgba(255,255,255,0.6);
+  text-decoration:none;
+  transition:var(--transition-fast);
+  display:flex;
+  align-items:center;
+  gap:0.5rem;
+}
+
+.nav-link:hover{color:var(--mb-gold)}
+
+.back-link{
+  color:var(--mb-gray);
+  font-size:0.7rem;
+  letter-spacing:0.15em;
+  text-transform:uppercase;
+  text-decoration:none;
+  transition:var(--transition-fast);
+}
+
+.back-link:hover{color:var(--mb-white)}
+
+/* ===== MAIN LAYOUT ===== */
+.checkout-container{
+  max-width:1400px;
+  margin:0 auto;
+  padding:3rem;
+  display:grid;
+  grid-template-columns:1fr 420px;
+  gap:3rem;
+  min-height:calc(100vh - 80px);
+}
+
+.checkout-header{
+  grid-column:1 / -1;
+  margin-bottom:1rem;
+}
+
+.checkout-header h1{
+  font-family:'Playfair Display',serif;
+  font-size:2.5rem;
+  font-weight:400;
+  margin-bottom:0.5rem;
+}
+
+.checkout-header p{
+  color:var(--mb-gray);
+  font-size:0.9rem;
+}
+
+/* ===== LEFT COLUMN ===== */
+.checkout-left{
+  display:flex;
+  flex-direction:column;
+  gap:2rem;
+}
+
+.checkout-section{
+  background:var(--mb-dark);
+  padding:2rem;
+  border:1px solid rgba(255,255,255,0.05);
+}
+
+.section-title{
+  font-size:0.7rem;
+  letter-spacing:0.3em;
+  text-transform:uppercase;
+  color:var(--mb-gold);
+  margin-bottom:1.5rem;
+  display:flex;
+  align-items:center;
+  gap:1rem;
+}
+
+.section-title::after{
+  content:'';
+  flex:1;
+  height:1px;
+  background:rgba(255,255,255,0.08);
+}
+
+/* ===== DELIVERY FORM ===== */
+.form-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:1.5rem;
+}
+
+.form-group{
+  display:flex;
+  flex-direction:column;
+  gap:0.5rem;
+}
+
+.form-group.full-width{
+  grid-column:1 / -1;
+}
+
+.form-label{
+  font-size:0.65rem;
+  letter-spacing:0.15em;
+  text-transform:uppercase;
+  color:var(--mb-gray);
+}
+
+.form-input{
+  background:var(--mb-charcoal);
+  border:1px solid rgba(255,255,255,0.1);
+  padding:1rem 1.2rem;
+  color:var(--mb-white);
+  font-family:'Inter',sans-serif;
+  font-size:0.9rem;
+  transition:var(--transition-fast);
+  outline:none;
+}
+
+.form-input:focus{
+  border-color:var(--mb-gold);
+}
+
+.form-input::placeholder{
+  color:rgba(255,255,255,0.2);
+}
+
+/* ===== DISCOUNT CODE ===== */
+.discount-form{
+  display:flex;
+  gap:1rem;
+}
+
+.discount-input{
+  flex:1;
+  background:var(--mb-charcoal);
+  border:1px solid rgba(255,255,255,0.1);
+  padding:1rem 1.2rem;
+  color:var(--mb-white);
+  font-family:'Inter',sans-serif;
+  font-size:0.9rem;
+  transition:var(--transition-fast);
+  outline:none;
+}
+
+.discount-input:focus{
+  border-color:var(--mb-gold);
+}
+
+.apply-btn{
+  background:var(--mb-gold);
+  color:var(--mb-black);
+  border:none;
+  padding:0 2rem;
+  font-family:'Inter',sans-serif;
+  font-size:0.7rem;
+  letter-spacing:0.15em;
+  text-transform:uppercase;
+  cursor:pointer;
+  font-weight:600;
+  transition:var(--transition-fast);
+}
+
+.apply-btn:hover{
+  background:var(--mb-gold-light);
+}
+
+.discount-applied{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  background:rgba(212,175,55,0.1);
+  border:1px solid rgba(212,175,55,0.3);
+  padding:1rem 1.5rem;
+  margin-top:1rem;
+  animation:fadeIn 0.3s ease;
+}
+
+.discount-applied span:first-child{
+  color:var(--mb-gold);
+  font-size:0.8rem;
+  letter-spacing:0.1em;
+}
+
+.discount-applied span:last-child{
+  color:var(--mb-gold);
+  font-size:0.85rem;
+  font-weight:600;
+}
+
+.remove-discount{
+  background:none;
+  border:none;
+  color:var(--mb-gray);
+  cursor:pointer;
+  font-size:0.9rem;
+  padding:0.3rem;
+  transition:var(--transition-fast);
+}
+
+.remove-discount:hover{color:var(--mb-white)}
+
+@keyframes fadeIn{
+  from{opacity:0;transform:translateY(-10px)}
+  to{opacity:1;transform:translateY(0)}
+}
+
+/* ===== PAYMENT METHODS ===== */
+.payment-tabs{
+  display:flex;
+  gap:1rem;
+  margin-bottom:2rem;
+}
+
+.payment-tab{
+  flex:1;
+  background:transparent;
+  border:1px solid rgba(255,255,255,0.1);
+  color:var(--mb-gray);
+  padding:1.2rem;
+  font-family:'Inter',sans-serif;
+  font-size:0.7rem;
+  letter-spacing:0.1em;
+  text-transform:uppercase;
+  cursor:pointer;
+  transition:var(--transition-fast);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:0.8rem;
+}
+
+.payment-tab.active,
+.payment-tab:hover{
+  border-color:var(--mb-gold);
+  color:var(--mb-gold);
+}
+
+.payment-tab svg{
+  width:20px;
+  height:20px;
+}
+
+/* ===== PAYSTACK CONTAINER ===== */
+#paystack-container{
+  background:var(--mb-charcoal);
+  border:1px solid rgba(255,255,255,0.08);
+  padding:2rem;
+  min-height:150px;
+}
+
+.paystack-label{
+  font-size:0.7rem;
+  letter-spacing:0.2em;
+  text-transform:uppercase;
+  color:var(--mb-gray);
+  margin-bottom:1rem;
+}
+
+/* ===== ORDER SUMMARY (RIGHT COLUMN) ===== */
+.order-summary{
+  background:var(--mb-black);
+  padding:2rem;
+  position:sticky;
+  top:2rem;
+  height:fit-content;
+}
+
+.summary-header{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding-bottom:1.5rem;
+  border-bottom:1px solid rgba(255,255,255,0.08);
+  margin-bottom:1.5rem;
+}
+
+.summary-title{
+  font-family:'Playfair Display',serif;
+  font-size:1.3rem;
+  font-weight:400;
+}
+
+.item-count{
+  font-size:0.7rem;
+  color:var(--mb-gray);
+  letter-spacing:0.1em;
+}
+
+/* ===== CART ITEMS ===== */
+.cart-items-list{
+  max-height:350px;
+  overflow-y:auto;
+  margin-bottom:1.5rem;
+}
+
+.cart-item{
+  display:flex;
+  gap:1rem;
+  padding:1rem 0;
+  border-bottom:1px solid rgba(255,255,255,0.05);
+}
+
+.cart-item:last-child{
+  border-bottom:none;
+}
+
+.item-image{
+  width:70px;
+  height:70px;
+  object-fit:cover;
+  background:var(--mb-charcoal);
+}
+
+.item-details{
+  flex:1;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+}
+
+.item-name{
+  font-size:0.9rem;
+  margin-bottom:0.3rem;
+  color:var(--mb-white);
+}
+
+.item-price{
+  font-size:0.85rem;
+  color:var(--mb-gold);
+}
+
+.item-controls{
+  display:flex;
+  flex-direction:column;
+  align-items:flex-end;
+  justify-content:space-between;
+}
+
+.qty-control{
+  display:flex;
+  align-items:center;
+  gap:0.8rem;
+  background:var(--mb-charcoal);
+  padding:0.3rem;
+}
+
+.qty-btn{
+  width:28px;
+  height:28px;
+  background:transparent;
+  border:none;
+  color:var(--mb-white);
+  cursor:pointer;
+  font-size:1rem;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  transition:var(--transition-fast);
+}
+
+.qty-btn:hover{
+  background:var(--mb-gold);
+  color:var(--mb-black);
+}
+
+.qty-value{
+  font-size:0.85rem;
+  min-width:20px;
+  text-align:center;
+}
+
+.item-remove{
+  background:none;
+  border:none;
+  color:var(--mb-gray);
+  cursor:pointer;
+  font-size:0.8rem;
+  transition:var(--transition-fast);
+  padding:0.2rem;
+}
+
+.item-remove:hover{color:#dc3545}
+
+/* ===== SUMMARY CALCULATIONS ===== */
+.summary-rows{
+  padding:1.5rem 0;
+  border-top:1px solid rgba(255,255,255,0.08);
+  border-bottom:1px solid rgba(255,255,255,0.08);
+  margin-bottom:1.5rem;
+}
+
+.summary-row{
+  display:flex;
+  justify-content:space-between;
+  margin-bottom:0.8rem;
+  font-size:0.85rem;
+  color:var(--mb-gray);
+}
+
+.summary-row:last-child{
+  margin-bottom:0;
+}
+
+.summary-row span:last-child{
+  color:var(--mb-white);
+}
+
+.summary-row.discount span:last-child{
+  color:var(--mb-gold);
+}
+
+.summary-total{
+  display:flex;
+  justify-content:space-between;
+  padding:1rem 0;
+  border-top:2px solid var(--mb-gold);
+  margin-top:0.5rem;
+}
+
+.summary-total span:first-child{
+  font-size:0.8rem;
+  letter-spacing:0.15em;
+  text-transform:uppercase;
+  color:var(--mb-gold);
+}
+
+.summary-total span:last-child{
+  font-family:'Playfair Display',serif;
+  font-size:1.5rem;
+  font-weight:600;
+  color:var(--mb-gold);
+}
+
+/* ===== CHECKOUT BUTTON ===== */
+.checkout-btn{
+  width:100%;
+  background:var(--mb-gold);
+  color:var(--mb-black);
+  border:none;
+  padding:1.2rem;
+  font-family:'Inter',sans-serif;
+  font-size:0.75rem;
+  letter-spacing:0.25em;
+  text-transform:uppercase;
+  cursor:pointer;
+  transition:var(--transition-fast);
+  font-weight:600;
+  margin-bottom:1rem;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:0.8rem;
+}
+
+.checkout-btn:hover{
+  background:var(--mb-gold-light);
+  transform:translateY(-2px);
+}
+
+.checkout-btn:disabled{
+  background:var(--mb-gray);
+  cursor:not-allowed;
+  transform:none;
+}
+
+.checkout-btn.loading{
+  pointer-events:none;
+}
+
+.btn-spinner{
+  width:16px;
+  height:16px;
+  border:2px solid var(--mb-black);
+  border-top-color:transparent;
+  border-radius:50%;
+  animation:spin 0.8s linear infinite;
+  display:none;
+}
+
+.checkout-btn.loading .btn-spinner{
+  display:block;
+}
+
+@keyframes spin{
+  to{transform:rotate(360deg)}
+}
+
+.secure-note{
+  text-align:center;
+  font-size:0.65rem;
+  color:var(--mb-gray);
+  letter-spacing:0.1em;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:0.5rem;
+}
+
+/* ===== EMPTY CART ===== */
+.empty-cart{
+  text-align:center;
+  padding:4rem 2rem;
+}
+
+.empty-cart-icon{
+  font-size:4rem;
+  color:var(--mb-gray);
+  margin-bottom:1.5rem;
+  opacity:0.3;
+}
+
+.empty-cart h2{
+  font-family:'Playfair Display',serif;
+  font-size:1.5rem;
+  font-weight:400;
+  margin-bottom:0.8rem;
+}
+
+.empty-cart p{
+  color:var(--mb-gray);
+  margin-bottom:2rem;
+}
+
+.continue-shopping{
+  display:inline-block;
+  background:var(--mb-gold);
+  color:var(--mb-black);
+  text-decoration:none;
+  padding:1rem 2.5rem;
+  font-size:0.7rem;
+  letter-spacing:0.2em;
+  text-transform:uppercase;
+  font-weight:600;
+  transition:var(--transition-fast);
+}
+
+.continue-shopping:hover{
+  background:var(--mb-gold-light);
+}
+
+/* ===== SUCCESS MODAL ===== */
+.modal-overlay{
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,0.9);
+  z-index:2000;
+  display:none;
+  align-items:center;
+  justify-content:center;
+  padding:2rem;
+}
+
+.modal-overlay.active{
+  display:flex;
+}
+
+.success-modal{
+  background:var(--mb-black);
+  max-width:500px;
+  width:100%;
+  padding:3rem;
+  text-align:center;
+  animation:modalSlide 0.5s ease;
+}
+
+@keyframes modalSlide{
+  from{opacity:0;transform:scale(0.9)}
+  to{opacity:1;transform:scale(1)}
+}
+
+.success-icon{
+  width:80px;
+  height:80px;
+  background:var(--mb-gold);
+  border-radius:50%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  margin:0 auto 2rem;
+  font-size:2.5rem;
+  color:var(--mb-black);
+}
+
+.success-modal h2{
+  font-family:'Playfair Display',serif;
+  font-size:2rem;
+  font-weight:400;
+  margin-bottom:0.5rem;
+}
+
+.success-modal .order-ref{
+  font-size:0.7rem;
+  letter-spacing:0.3em;
+  color:var(--mb-gold);
+  margin-bottom:2rem;
+}
+
+.order-details{
+  background:var(--mb-dark);
+  padding:1.5rem;
+  margin-bottom:2rem;
+  text-align:left;
+}
+
+.order-detail-row{
+  display:flex;
+  justify-content:space-between;
+  padding:0.5rem 0;
+  font-size:0.85rem;
+  border-bottom:1px solid rgba(255,255,255,0.05);
+}
+
+.order-detail-row:last-child{
+  border-bottom:none;
+}
+
+.order-detail-row span:first-child{
+  color:var(--mb-gray);
+}
+
+.order-detail-row span:last-child{
+  color:var(--mb-white);
+}
+
+.success-message{
+  color:var(--mb-gray);
+  font-size:0.9rem;
+  line-height:1.7;
+  margin-bottom:2rem;
+}
+
+.print-btn{
+  background:transparent;
+  border:1px solid var(--mb-white);
+  color:var(--mb-white);
+  padding:1rem 2.5rem;
+  font-family:'Inter',sans-serif;
+  font-size:0.7rem;
+  letter-spacing:0.2em;
+  text-transform:uppercase;
+  cursor:pointer;
+  transition:var(--transition-fast);
+}
+
+.print-btn:hover{
+  background:var(--mb-white);
+  color:var(--mb-black);
+}
+
+/* ===== PRINT RECEIPT ===== */
+.print-receipt-section{
+  display:none;
+}
+
+/* Print-specific styles */
+@media print {
+  body * {
+    visibility: hidden;
+  }
+  
+  #printableReceipt, #printableReceipt * {
+    visibility: visible;
+  }
+  
+  #printableReceipt {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 80mm;
+    background: white;
+    color: black;
+    padding: 10mm;
+    font-family: 'Inter', sans-serif;
+    font-size: 12px;
+  }
+  
+  .receipt-header {
+    text-align: center;
+    margin-bottom: 15px;
+    padding-bottom: 10px;
+    border-bottom: 1px dashed #000;
+  }
+  
+  .receipt-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 24px;
+    font-weight: 600;
+  }
+  
+  .receipt-tagline {
+    font-size: 10px;
+    color: #666;
+    margin-top: 5px;
+  }
+  
+  .receipt-info {
+    margin-bottom: 15px;
+    font-size: 11px;
+  }
+  
+  .receipt-info p {
+    margin: 3px 0;
+  }
+  
+  .receipt-items {
+    border-top: 1px dashed #000;
+    border-bottom: 1px dashed #000;
+    padding: 10px 0;
+    margin: 10px 0;
+  }
+  
+  .receipt-item {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 5px;
+    font-size: 11px;
+  }
+  
+  .receipt-totals {
+    margin: 15px 0;
+  }
+  
+  .receipt-total-row {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 5px;
+    font-size: 12px;
+  }
+  
+  .receipt-total-row.grand {
+    font-weight: 700;
+    font-size: 16px;
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 2px solid #000;
+  }
+  
+  .receipt-footer {
+    text-align: center;
+    margin-top: 15px;
+    padding-top: 10px;
+    border-top: 1px dashed #000;
+    font-size: 10px;
+    color: #666;
+  }
+  
+  .receipt-divider {
+    text-align: center;
+    margin: 10px 0;
+    color: #999;
+  }
+}
+
+/* ===== ERROR TOAST ===== */
+.error-toast{
+  position:fixed;
+  bottom:2rem;
+  left:50%;
+  transform:translateX(-50%) translateY(100px);
+  background:#dc3545;
+  color:var(--mb-white);
+  padding:1rem 2rem;
+  font-size:0.85rem;
+  z-index:3000;
+  opacity:0;
+  transition:var(--transition-smooth);
+  display:flex;
+  align-items:center;
+  gap:0.8rem;
+}
+
+.error-toast.show{
+  transform:translateX(-50%) translateY(0);
+  opacity:1;
+}
+
+/* ===== RESPONSIVE ===== */
+@media(max-width:1100px){
+  .checkout-container{
+    grid-template-columns:1fr;
+    max-width:700px;
+  }
+  
+  .order-summary{
+    position:relative;
+    top:0;
+  }
+}
+
+@media(max-width:600px){
+  nav{padding:1rem 1.5rem}
+  
+  .checkout-container{
+    padding:1.5rem;
+  }
+  
+  .form-grid{
+    grid-template-columns:1fr;
+  }
+  
+  .payment-tabs{
+    flex-direction:column;
+  }
+  
+  .checkout-header h1{
+    font-size:1.8rem;
+  }
+  
+  .summary-header{
+    flex-direction:column;
+    align-items:flex-start;
+    gap:0.5rem;
+  }
+}
+</style>
+</head>
+<body>
+
+<!-- NAVIGATION -->
+<nav>
+  <a href="index.html" class="back-link">← Back to Store</a>
+  <a href="index.html" class="logo">ASH<span>MART</span></a>
+  <div style="display:flex;gap:2rem;align-items:center;">
+    <a href="admin.html" class="nav-link" style="font-size:0.65rem;">Admin</a>
+    <a href="index.html" class="nav-link">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+        <line x1="3" y1="6" x2="21" y2="6"></line>
+        <path d="M16 10a4 4 0 0 1-8 0"></path>
+      </svg>
+      <span id="navItemCount">0 items</span>
+    </a>
+  </div>
+</nav>
+
+<!-- MAIN CHECKOUT -->
+<main class="checkout-container" id="checkoutMain">
+  <!-- Header -->
+  <div class="checkout-header">
+    <h1>Secure Checkout</h1>
+    <p>Complete your order with our secure payment processing</p>
+  </div>
+  
+  <!-- Left Column -->
+  <div class="checkout-left">
+    
+    <!-- Delivery Information -->
+    <section class="checkout-section">
+      <h2 class="section-title">Delivery Information</h2>
+      <form id="deliveryForm">
+        <div class="form-grid">
+          <div class="form-group">
+            <label class="form-label">Full Name</label>
+            <input type="text" class="form-input" id="customerName" placeholder="Enter your full name" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Phone Number</label>
+            <input type="tel" class="form-input" id="customerPhone" placeholder="+233 XX XXX XXXX" required>
+          </div>
+          <div class="form-group full-width">
+            <label class="form-label">Email Address</label>
+            <input type="email" class="form-input" id="customerEmail" placeholder="your.email@example.com" required>
+          </div>
+          <div class="form-group full-width">
+            <label class="form-label">Delivery Address</label>
+            <input type="text" class="form-input" id="customerAddress" placeholder="Street address, apartment, suite, etc." required>
+          </div>
+          <div class="form-group">
+            <label class="form-label">City</label>
+            <input type="text" class="form-input" id="customerCity" placeholder="Accra" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Region</label>
+            <input type="text" class="form-input" id="customerRegion" placeholder="Greater Accra" required>
+          </div>
+        </div>
+      </form>
+    </section>
+    
+    <!-- Discount Code -->
+    <section class="checkout-section">
+      <h2 class="section-title">Discount Code</h2>
+      <div class="discount-form" id="discountForm">
+        <input type="text" class="discount-input" id="discountCode" placeholder="Enter promo code">
+        <button type="button" class="apply-btn" onclick="applyDiscount()">Apply</button>
+      </div>
+      <div class="discount-applied" id="discountApplied" style="display:none;">
+        <span id="discountText">LUXMART20 applied!</span>
+        <span id="discountAmount">-GH₵ 0.00</span>
+        <button class="remove-discount" onclick="removeDiscount()">✕</button>
+      </div>
+    </section>
+    
+    <!-- Payment Method -->
+    <section class="checkout-section">
+      <h2 class="section-title">Payment Method</h2>
+      <div class="payment-tabs">
+        <button class="payment-tab active" data-method="paystack">
+          <svg viewBox="0 0 24 24" fill="currentColor">
+            <rect x="2" y="5" width="20" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="2"/>
+            <line x1="2" y1="10" x2="22" y2="10" stroke="currentColor" stroke-width="2"/>
+          </svg>
+          Paystack
+        </button>
+        <button class="payment-tab" data-method="momo">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="5" y="2" width="14" height="20" rx="2"/>
+            <line x1="12" y1="18" x2="12" y2="18"/>
+            <line x1="2" y1="22" x2="22" y2="22"/>
+          </svg>
+          Mobile Money
+        </button>
+        <button class="payment-tab" data-method="cash">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="12" y1="1" x2="12" y2="23"/>
+            <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>
+          </svg>
+          Cash
+        </button>
+      </div>
+      <div id="paystack-container">
+        <!-- Card Payment -->
+        <div id="card-section">
+          <p class="paystack-label">Enter card details via Paystack</p>
+          <div style="background:#1a1a1a;padding:1rem;border:1px solid rgba(255,255,255,0.1);">
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;">
+              <input type="text" class="form-input" placeholder="Card Number" id="cardNumber" maxlength="19">
+              <input type="text" class="form-input" placeholder="Expiry (MM/YY)" id="cardExpiry" maxlength="5">
+              <input type="text" class="form-input" placeholder="CVV" id="cardCvv" maxlength="4">
+              <input type="text" class="form-input" placeholder="Cardholder Name" id="cardName">
+            </div>
+          </div>
+        </div>
+        
+        <!-- Mobile Money Payment -->
+        <div id="momo-section" style="display:none;">
+          <p class="paystack-label">Enter Mobile Money details</p>
+          <div style="background:#1a1a1a;padding:1.5rem;border:1px solid rgba(255,255,255,0.1);">
+            <div class="form-group" style="margin-bottom:1rem;">
+              <label class="form-label">Network</label>
+              <select class="form-input" id="momoNetwork">
+                <option value="">Select Network</option>
+                <option value="mtn">MTN Mobile Money</option>
+                <option value="vodafone">Vodafone Cash</option>
+                <option value="airteltigo">AirtelTigo Money</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Phone Number</label>
+              <input type="tel" class="form-input" id="momoNumber" placeholder="+233 XX XXX XXXX">
+            </div>
+            <p style="font-size:0.75rem;color:var(--mb-gray);margin-top:1rem;">
+              You will receive a payment request on your mobile money app
+            </p>
+          </div>
+        </div>
+        
+        <!-- Cash Payment -->
+        <div id="cash-section" style="display:none;">
+          <p class="paystack-label">Pay with Cash on Delivery</p>
+          <div style="background:#1a1a1a;padding:1.5rem;border:1px solid rgba(255,255,255,0.1);text-align:center;">
+            <div style="font-size:3rem;margin-bottom:1rem;">💵</div>
+            <p style="color:var(--mb-white);margin-bottom:0.5rem;font-size:1rem;">Pay with Cash when your order arrives</p>
+            <p style="font-size:0.8rem;color:var(--mb-gray);">Please ensure you have the exact amount ready</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+  
+  <!-- Right Column - Order Summary -->
+  <aside class="order-summary">
+    <div class="summary-header">
+      <h3 class="summary-title">Order Summary</h3>
+      <span class="item-count" id="itemCount">0 items</span>
+    </div>
+    
+    <div class="cart-items-list" id="cartItemsList">
+      <!-- Cart items will be rendered here -->
+    </div>
+    
+    <div class="summary-rows">
+      <div class="summary-row">
+        <span>Subtotal</span>
+        <span id="subtotal">GH₵ 0.00</span>
+      </div>
+      <div class="summary-row">
+        <span>Delivery</span>
+        <span id="delivery">GH₵ 15.00</span>
+      </div>
+      <div class="summary-row" id="discountRow" style="display:none;">
+        <span>Discount</span>
+        <span id="discountValue">-GH₵ 0.00</span>
+      </div>
+      <div class="summary-row">
+        <span>Tax (12.5%)</span>
+        <span id="taxAmount">GH₵ 0.00</span>
+      </div>
+    </div>
+    
+    <div class="summary-total">
+      <span>Grand Total</span>
+      <span id="grandTotal">GH₵ 0.00</span>
+    </div>
+    
+    <!-- Receipt Preview Toggle -->
+    <button class="topbar-btn" onclick="toggleReceiptPreview()" id="receiptToggleBtn" style="width:100%;margin-top:1rem;justify-content:center;">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+        <polyline points="14 2 14 8 20 8"/>
+        <line x1="16" y1="13" x2="8" y2="13"/>
+        <line x1="16" y1="17" x2="8" y2="17"/>
+      </svg>
+      <span>View Receipt</span>
+    </button>
+    
+    <!-- Receipt Preview -->
+    <div id="receiptPreview" style="display:none;margin-top:1rem;">
+      <div class="receipt-preview">
+        <div class="receipt-header">
+          <div class="receipt-logo">ASHMART</div>
+          <div class="receipt-tagline">Where Quality Meets Luxury</div>
+        </div>
+        <div class="receipt-info">
+          <p><strong>Date:</strong> <span id="receiptDate">-</span></p>
+          <p><strong>Order #:</strong> <span id="receiptOrderRef">PENDING</span></p>
+        </div>
+        <div class="receipt-items" id="receiptItems">
+          <!-- Items rendered here -->
+        </div>
+        <div class="receipt-totals">
+          <div class="receipt-total-row">
+            <span>Subtotal</span>
+            <span id="receiptSubtotal">GH₵ 0.00</span>
+          </div>
+          <div class="receipt-total-row" id="receiptDiscountRow" style="display:none;">
+            <span>Discount</span>
+            <span id="receiptDiscount">-GH₵ 0.00</span>
+          </div>
+          <div class="receipt-total-row">
+            <span>Tax (12.5%)</span>
+            <span id="receiptTax">GH₵ 0.00</span>
+          </div>
+          <div class="receipt-total-row">
+            <span>Delivery</span>
+            <span id="receiptDelivery">GH₵ 15.00</span>
+          </div>
+          <div class="receipt-total-row grand">
+            <span>TOTAL</span>
+            <span id="receiptTotal">GH₵ 0.00</span>
+          </div>
+        </div>
+        <div class="receipt-footer">
+          <p>Thank you for shopping at ASHMART!</p>
+          <p style="margin-top:5px;">www.ashmart.com</p>
+          <p>+233 30 123 4567</p>
+        </div>
+      </div>
+      <button class="topbar-btn" onclick="printReceipt()" style="width:100%;margin-top:1rem;justify-content:center;">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <polyline points="6 9 6 2 18 2 18 9"/>
+          <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/>
+          <rect x="6" y="14" width="12" height="8"/>
+        </svg>
+        Print Receipt
+      </button>
+    </div>
+    
+    <button class="checkout-btn" id="checkoutBtn" onclick="processPayment()" style="margin-top:1rem;">
+      <span class="btn-spinner"></span>
+      <span id="btnText">Pay Now</span>
+    </button>
+    
+    <p class="secure-note">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <rect x="3" y="11" width="18" height="11" rx="2"/>
+        <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+      </svg>
+      Secured by Paystack encryption
+    </p>
+  </aside>
+</main>
+
+<!-- Empty Cart State -->
+<div class="empty-cart" id="emptyCartState" style="display:none;">
+  <div class="empty-cart-icon">🛒</div>
+  <h2>Your Cart is Empty</h2>
+  <p>Looks like you haven't added any items to your cart yet.</p>
+  <a href="index.html" class="continue-shopping">Continue Shopping</a>
+</div>
+
+<!-- Success Modal -->
+<div class="modal-overlay" id="successModal">
+  <div class="success-modal">
+    <div class="success-icon">✓</div>
+    <h2>Payment Successful!</h2>
+    <p class="order-ref">Order Reference: <span id="orderRef">ASH-2025-XXXXXX</span></p>
+    
+    <div class="order-details">
+      <div class="order-detail-row">
+        <span>Order Date</span>
+        <span id="orderDate">-</span>
+      </div>
+      <div class="order-detail-row">
+        <span>Items</span>
+        <span id="orderItems">-</span>
+      </div>
+      <div class="order-detail-row">
+        <span>Delivery To</span>
+        <span id="orderDelivery">-</span>
+      </div>
+      <div class="order-detail-row">
+        <span>Total Paid</span>
+        <span id="orderTotal">-</span>
+      </div>
+    </div>
+    
+    <p class="success-message">Thank you for shopping at ASHMART! Your order is being processed and will be delivered within 2-3 business days.</p>
+    
+    <div style="display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;">
+      <button class="print-btn" onclick="printReceipt()">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="margin-right:0.5rem;">
+          <polyline points="6 9 6 2 18 2 18 9"></polyline>
+          <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+          <rect x="6" y="14" width="12" height="8"></rect>
+        </svg>
+        Print Receipt
+      </button>
+      <button class="action-btn" onclick="closeSuccessModal()">Continue Shopping</button>
+    </div>
+  </div>
+</div>
+
+<!-- Printable Receipt (Hidden, shown only when printing) -->
+<div id="printableReceipt" class="print-receipt-section">
+  <div class="receipt-header">
+    <div class="receipt-logo">ASHMART</div>
+    <div class="receipt-tagline">Where Quality Meets Luxury</div>
+  </div>
+  
+  <div class="receipt-info">
+    <p><strong>Date:</strong> <span id="printDate">-</span></p>
+    <p><strong>Order #:</strong> <span id="printOrderRef">-</span></p>
+    <p><strong>Cashier:</strong> <span id="printCashier">Admin</span></p>
+    <p><strong>Customer:</strong> <span id="printCustomer">-</span></p>
+  </div>
+  
+  <div class="receipt-divider">◆ ◆ ◆</div>
+  
+  <div class="receipt-items" id="printItems">
+    <!-- Items will be inserted here -->
+  </div>
+  
+  <div class="receipt-totals">
+    <div class="receipt-total-row">
+      <span>Subtotal</span>
+      <span id="printSubtotal">-</span>
+    </div>
+    <div class="receipt-total-row" id="printDiscountRow" style="display:none;">
+      <span>Discount</span>
+      <span id="printDiscount">-</span>
+    </div>
+    <div class="receipt-total-row">
+      <span>Tax (12.5%)</span>
+      <span id="printTax">-</span>
+    </div>
+    <div class="receipt-total-row">
+      <span>Delivery</span>
+      <span id="printDelivery">-</span>
+    </div>
+    <div class="receipt-total-row grand">
+      <span>TOTAL</span>
+      <span id="printTotal">-</span>
+    </div>
+    <div class="receipt-total-row" style="font-size:10px;">
+      <span>Payment</span>
+      <span id="printPayment">-</span>
+    </div>
+  </div>
+  
+  <div class="receipt-divider">◆ ◆ ◆</div>
+  
+  <div class="receipt-footer">
+    <p>Thank you for shopping at ASHMART!</p>
+    <p>Prices include all taxes</p>
+    <p style="margin-top:10px;">No refunds on sale items</p>
+    <p style="margin-top:15px;font-size:11px;"><strong>www.ashmart.com</strong></p>
+    <p>+233 30 123 4567</p>
+  </div>
+</div>
+
+<!-- Error Toast -->
+<div class="error-toast" id="errorToast">
+  <span>⚠️</span>
+  <span id="errorMessage">An error occurred</span>
+</div>
+
+<script>
+// ===== CART STATE =====
+let cart = JSON.parse(localStorage.getItem('ashmartCart')) || [];
+let discount = null;
+let discountAmount = 0;
+const DELIVERY_FEE = 15.00;
+const TAX_RATE = 0.125;
+
+// Valid discount codes
+const VALID_DISCOUNTS = {
+  'LUXMART20': { type: 'percent', value: 20, label: 'LUXMART20 (20% off)' },
+  'SAVE10': { type: 'percent', value: 10, label: 'SAVE10 (10% off)' },
+  'PREM50': { type: 'flat', value: 50, label: 'PREM50 (GH₵ 50 off)' },
+  'VIP25': { type: 'percent', value: 25, label: 'VIP25 (25% off)' }
+};
+
+// Initialize
+document.addEventListener('DOMContentLoaded', () => {
+  loadCartFromStorage();
+  renderCart();
+  updateSummary();
+  
+  // Format card number input
+  document.getElementById('cardNumber').addEventListener('input', function(e) {
+    let value = e.target.value.replace(/\D/g, '');
+    value = value.replace(/(.{4})/g, '$1 ').trim();
+    e.target.value = value;
+  });
+  
+  // Format expiry input
+  document.getElementById('cardExpiry').addEventListener('input', function(e) {
+    let value = e.target.value.replace(/\D/g, '');
+    if (value.length >= 2) {
+      value = value.substring(0, 2) + '/' + value.substring(2, 4);
+    }
+    e.target.value = value;
+  });
+  
+  // Payment method tab switching
+  const paymentTabs = document.querySelectorAll('.payment-tab');
+  const payBtn = document.getElementById('checkoutBtn');
+  const btnText = document.getElementById('btnText');
+  
+  paymentTabs.forEach(tab => {
+    tab.addEventListener('click', () => {
+      paymentTabs.forEach(t => t.classList.remove('active'));
+      tab.classList.add('active');
+      
+      const method = tab.dataset.method;
+      
+      document.getElementById('card-section').style.display = method === 'paystack' ? 'block' : 'none';
+      document.getElementById('momo-section').style.display = method === 'momo' ? 'block' : 'none';
+      document.getElementById('cash-section').style.display = method === 'cash' ? 'block' : 'none';
+      
+      // Update button text based on method
+      if (method === 'paystack') {
+        btnText.textContent = 'Pay with Card';
+      } else if (method === 'momo') {
+        btnText.textContent = 'Pay with Mobile Money';
+      } else if (method === 'cash') {
+        btnText.textContent = 'Confirm Cash on Delivery';
+      }
+    });
+  });
+});
+
+function loadCartFromStorage() {
+  // For demo, add sample items if cart is empty
+  if (cart.length === 0) {
+    cart = [
+      { id: 1, name: 'Organic Avocados', price: 18.50, qty: 2, img: 'https://images.unsplash.com/photo-1519162808019-7de1683fa2ad?w=200&q=80' },
+      { id: 3, name: 'Wireless Headphones', price: 399.00, qty: 1, img: 'https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=200&q=80' },
+      { id: 5, name: 'Linen Maxi Dress', price: 189.00, qty: 1, img: 'https://images.unsplash.com/photo-1572804013309-59a88b7e92f1?w=200&q=80' }
+    ];
+  }
+}
+
+function saveCartToStorage() {
+  localStorage.setItem('ashmartCart', JSON.stringify(cart));
+}
+
+function renderCart() {
+  const cartList = document.getElementById('cartItemsList');
+  const emptyState = document.getElementById('emptyCartState');
+  const checkoutMain = document.getElementById('checkoutMain');
+  
+  if (cart.length === 0) {
+    emptyState.style.display = 'block';
+    checkoutMain.style.display = 'none';
+    return;
+  }
+  
+  emptyState.style.display = 'none';
+  checkoutMain.style.display = 'grid';
+  
+  cartList.innerHTML = cart.map(item => `
+    <div class="cart-item">
+      <img src="${item.img}" alt="${item.name}" class="item-image">
+      <div class="item-details">
+        <p class="item-name">${item.name}</p>
+        <p class="item-price">GH₵ ${item.price.toFixed(2)}</p>
+      </div>
+      <div class="item-controls">
+        <div class="qty-control">
+          <button class="qty-btn" onclick="updateQuantity(${item.id}, -1)">−</button>
+          <span class="qty-value">${item.qty}</span>
+          <button class="qty-btn" onclick="updateQuantity(${item.id}, 1)">+</button>
+        </div>
+        <button class="item-remove" onclick="removeItem(${item.id})">✕</button>
+      </div>
+    </div>
+  `).join('');
+  
+  // Update nav item count
+  const totalItems = cart.reduce((sum, item) => sum + item.qty, 0);
+  document.getElementById('navItemCount').textContent = `${totalItems} items`;
+}
+
+function updateQuantity(id, delta) {
+  const item = cart.find(i => i.id === id);
+  if (item) {
+    item.qty += delta;
+    if (item.qty <= 0) {
+      cart = cart.filter(i => i.id !== id);
+    }
+    saveCartToStorage();
+    renderCart();
+    updateSummary();
+  }
+}
+
+function removeItem(id) {
+  cart = cart.filter(i => i.id !== id);
+  saveCartToStorage();
+  renderCart();
+  updateSummary();
+}
+
+function updateSummary() {
+  const subtotal = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+  const itemCount = cart.reduce((sum, item) => sum + item.qty, 0);
+  
+  // Apply discount
+  if (discount) {
+    if (discount.type === 'percent') {
+      discountAmount = subtotal * (discount.value / 100);
+    } else {
+      discountAmount = Math.min(discount.value, subtotal);
+    }
+  }
+  
+  const afterDiscount = subtotal - discountAmount;
+  const tax = afterDiscount * TAX_RATE;
+  const grandTotal = afterDiscount + tax + DELIVERY_FEE;
+  
+  document.getElementById('itemCount').textContent = `${itemCount} item${itemCount !== 1 ? 's' : ''}`;
+  document.getElementById('subtotal').textContent = `GH₵ ${subtotal.toFixed(2)}`;
+  document.getElementById('taxAmount').textContent = `GH₵ ${tax.toFixed(2)}`;
+  document.getElementById('grandTotal').textContent = `GH₵ ${grandTotal.toFixed(2)}`;
+  
+  // Show/hide discount row
+  const discountRow = document.getElementById('discountRow');
+  if (discount) {
+    discountRow.style.display = 'flex';
+    discountRow.classList.add('discount');
+    document.getElementById('discountValue').textContent = `-GH₵ ${discountAmount.toFixed(2)}`;
+  } else {
+    discountRow.style.display = 'none';
+  }
+  
+  // Update receipt preview if visible
+  updateReceiptPreview();
+}
+
+function applyDiscount() {
+  const code = document.getElementById('discountCode').value.trim().toUpperCase();
+  const discountForm = document.getElementById('discountForm');
+  const discountApplied = document.getElementById('discountApplied');
+  
+  if (VALID_DISCOUNTS[code]) {
+    discount = VALID_DISCOUNTS[code];
+    document.getElementById('discountText').textContent = `${discount.label}`;
+    discountForm.style.display = 'none';
+    discountApplied.style.display = 'flex';
+    updateSummary();
+    showError('Discount code applied successfully!');
+  } else {
+    showError('Invalid discount code');
+  }
+}
+
+function removeDiscount() {
+  discount = null;
+  discountAmount = 0;
+  document.getElementById('discountCode').value = '';
+  document.getElementById('discountForm').style.display = 'flex';
+  document.getElementById('discountApplied').style.display = 'none';
+  updateSummary();
+}
+
+function validateForm() {
+  const required = ['customerName', 'customerPhone', 'customerEmail', 'customerAddress', 'customerCity', 'customerRegion'];
+  for (const field of required) {
+    const input = document.getElementById(field);
+    if (!input.value.trim()) {
+      input.focus();
+      showError('Please fill in all required fields');
+      return false;
+    }
+  }
+  
+  // Validate email
+  const email = document.getElementById('customerEmail').value;
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    showError('Please enter a valid email address');
+    return false;
+  }
+  
+  // Validate phone
+  const phone = document.getElementById('customerPhone').value;
+  if (phone.length < 8) {
+    showError('Please enter a valid phone number');
+    return false;
+  }
+  
+  return true;
+}
+
+function generateOrderRef() {
+  const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
+  let ref = 'ASH-2025-';
+  for (let i = 0; i < 6; i++) {
+    ref += chars.charAt(Math.floor(Math.random() * chars.length));
+  }
+  return ref;
+}
+
+async function processPayment() {
+  if (!validateForm()) return;
+  
+  const btn = document.getElementById('checkoutBtn');
+  const btnText = document.getElementById('btnText');
+  
+  // Determine selected payment method
+  const activeTab = document.querySelector('.payment-tab.active');
+  const paymentMethod = activeTab ? activeTab.dataset.method : 'paystack';
+  
+  // Validate payment-specific fields
+  if (paymentMethod === 'paystack') {
+    const cardNumber = document.getElementById('cardNumber').value;
+    const cardExpiry = document.getElementById('cardExpiry').value;
+    const cardCvv = document.getElementById('cardCvv').value;
+    const cardName = document.getElementById('cardName').value;
+    
+    if (!cardNumber || !cardExpiry || !cardCvv || !cardName) {
+      showError('Please fill in all card details');
+      return;
+    }
+  } else if (paymentMethod === 'momo') {
+    const network = document.getElementById('momoNetwork').value;
+    const number = document.getElementById('momoNumber').value;
+    
+    if (!network || !number) {
+      showError('Please select network and enter phone number');
+      return;
+    }
+  }
+  
+  // Calculate totals
+  const subtotal = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+  const afterDiscount = subtotal - discountAmount;
+  const tax = afterDiscount * TAX_RATE;
+  const grandTotal = afterDiscount + tax + DELIVERY_FEE;
+  
+  // Get customer info
+  const customerName = document.getElementById('customerName').value;
+  const customerEmail = document.getElementById('customerEmail').value;
+  const customerPhone = document.getElementById('customerPhone').value;
+  const customerAddress = document.getElementById('customerAddress').value;
+  
+  // Generate order reference
+  const orderRef = generateOrderRef();
+  
+  // Paystack public key (use test key for sandbox)
+  const paystackPublicKey = 'sb_publishable_7cl7AN79DiLHFQZaFC_KmA_O7CvQsn0';
+  
+  // Show loading state
+  btn.classList.add('loading');
+  btn.disabled = true;
+  
+  if (paymentMethod === 'paystack') {
+    // Use Paystack inline for card payment
+    btnText.textContent = 'Connecting to Paystack...';
+    
+    const handler = PaystackPop.setup({
+      key: paystackPublicKey,
+      email: customerEmail,
+      amount: Math.round(grandTotal * 100), // Amount in kobo
+      currency: 'GHS',
+      ref: orderRef,
+      customer: {
+        email: customerEmail,
+        name: customerName,
+        phone: customerPhone
+      },
+      metadata: {
+        custom_fields: [
+          {
+            display_name: "Order Items",
+            variable_name: "order_items",
+            value: cart.map(item => `${item.name} x${item.qty}`).join(', ')
+          },
+          {
+            display_name: "Delivery Address",
+            variable_name: "delivery_address",
+            value: customerAddress
+          }
+        ]
+      },
+      callback: function(response) {
+        // Payment successful
+        showSuccessModal(orderRef, customerName, customerAddress, grandTotal);
+        cart = [];
+        saveCartToStorage();
+      },
+      onClose: function() {
+        // User closed payment modal
+        resetButton();
+        showError('Payment cancelled');
+      }
+    });
+    
+    handler.openIframe();
+    
+  } else if (paymentMethod === 'momo') {
+    // Mobile Money payment via Paystack
+    btnText.textContent = 'Processing Mobile Money...';
+    
+    const network = document.getElementById('momoNetwork').value;
+    const number = document.getElementById('momoNumber').value;
+    
+    // Map network to Paystack code
+    const networkCodes = {
+      'mtn': 'MTN',
+      'vodafone': 'VDF',
+      'airteltigo': 'TIGO'
+    };
+    
+    // For Mobile Money, we use Paystack's rave API
+    // Note: In production, you would call your backend to initialize the transaction
+    // Here we simulate the MoMo flow
+    btnText.textContent = 'Sending payment request...';
+    
+    // Simulate sending MoMo request
+    setTimeout(() => {
+      // In production, check payment status from your backend
+      // For demo, show success after a delay
+      showSuccessModal(orderRef, customerName, customerAddress, grandTotal);
+      cart = [];
+      saveCartToStorage();
+    }, 3000);
+    
+  } else if (paymentMethod === 'cash') {
+    // Cash on Delivery
+    btnText.textContent = 'Processing COD...';
+    
+    // Simulate processing
+    setTimeout(() => {
+      showSuccessModal(orderRef, customerName, customerAddress, grandTotal);
+      cart = [];
+      saveCartToStorage();
+    }, 1500);
+  }
+}
+
+function resetButton() {
+  const btn = document.getElementById('checkoutBtn');
+  const btnText = document.getElementById('btnText');
+  btn.classList.remove('loading');
+  btn.disabled = false;
+  btnText.textContent = 'Pay Now';
+}
+
+function showSuccessModal(orderRef, name, address, total) {
+  resetButton();
+  
+  const today = new Date();
+  const dateStr = today.toLocaleDateString('en-GB', { 
+    day: 'numeric', 
+    month: 'long', 
+    year: 'numeric' 
+  });
+  const timeStr = today.toLocaleTimeString('en-GB', {
+    hour: '2-digit',
+    minute: '2-digit'
+  });
+  
+  const itemCount = cart.length;
+  
+  // Update modal display
+  document.getElementById('orderRef').textContent = orderRef;
+  document.getElementById('orderDate').textContent = dateStr;
+  document.getElementById('orderItems').textContent = `${itemCount} item${itemCount !== 1 ? 's' : ''}`;
+  document.getElementById('orderDelivery').textContent = `${name}, ${address}`;
+  document.getElementById('orderTotal').textContent = `GH₵ ${total.toFixed(2)}`;
+  
+  // Populate printable receipt
+  document.getElementById('printDate').textContent = `${dateStr} ${timeStr}`;
+  document.getElementById('printOrderRef').textContent = orderRef;
+  document.getElementById('printCustomer').textContent = name;
+  
+  // Calculate totals for receipt
+  const subtotal = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+  const afterDiscount = subtotal - discountAmount;
+  const tax = afterDiscount * TAX_RATE;
+  
+  // Populate items
+  const itemsHtml = cart.map(item => `
+    <div class="receipt-item">
+      <span>${item.name} x${item.qty}</span>
+      <span>GH₵ ${(item.price * item.qty).toFixed(2)}</span>
+    </div>
+  `).join('');
+  document.getElementById('printItems').innerHTML = itemsHtml;
+  
+  // Populate totals
+  document.getElementById('printSubtotal').textContent = `GH₵ ${subtotal.toFixed(2)}`;
+  
+  if (discount) {
+    document.getElementById('printDiscountRow').style.display = 'flex';
+    document.getElementById('printDiscount').textContent = `-GH₵ ${discountAmount.toFixed(2)}`;
+  } else {
+    document.getElementById('printDiscountRow').style.display = 'none';
+  }
+  
+  document.getElementById('printTax').textContent = `GH₵ ${tax.toFixed(2)}`;
+  document.getElementById('printDelivery').textContent = `GH₵ ${DELIVERY_FEE.toFixed(2)}`;
+  document.getElementById('printTotal').textContent = `GH₵ ${total.toFixed(2)}`;
+  
+  // Get payment method
+  const activeTab = document.querySelector('.payment-tab.active');
+  const paymentMethod = activeTab ? activeTab.dataset.method : 'paystack';
+  const paymentLabels = { paystack: 'Card (Paystack)', momo: 'Mobile Money', cash: 'Cash' };
+  document.getElementById('printPayment').textContent = paymentLabels[paymentMethod] || 'Card';
+  
+  document.getElementById('successModal').classList.add('active');
+}
+
+function printReceipt() {
+  // Update receipt preview before printing
+  updateReceiptPreview();
+  window.print();
+}
+
+function toggleReceiptPreview() {
+  const preview = document.getElementById('receiptPreview');
+  const btn = document.getElementById('receiptToggleBtn');
+  
+  if (preview.style.display === 'none') {
+    preview.style.display = 'block';
+    btn.querySelector('span').textContent = 'Hide Receipt';
+    updateReceiptPreview();
+  } else {
+    preview.style.display = 'none';
+    btn.querySelector('span').textContent = 'View Receipt';
+  }
+}
+
+function updateReceiptPreview() {
+  const today = new Date();
+  const dateStr = today.toLocaleDateString('en-GB', {
+    day: 'numeric',
+    month: 'short',
+    year: 'numeric'
+  });
+  const timeStr = today.toLocaleTimeString('en-GB', {
+    hour: '2-digit',
+    minute: '2-digit'
+  });
+  
+  document.getElementById('receiptDate').textContent = `${dateStr} ${timeStr}`;
+  
+  // Update items
+  const itemsHtml = cart.map(item => `
+    <div class="receipt-item">
+      <span>${item.name} x${item.qty}</span>
+      <span>GH₵ ${(item.price * item.qty).toFixed(2)}</span>
+    </div>
+  `).join('');
+  document.getElementById('receiptItems').innerHTML = itemsHtml || '<p style="text-align:center;color:#666;font-size:0.8rem;">No items</p>';
+  
+  // Calculate totals
+  const subtotal = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+  const afterDiscount = subtotal - discountAmount;
+  const tax = afterDiscount * TAX_RATE;
+  const total = afterDiscount + tax + DELIVERY_FEE;
+  
+  document.getElementById('receiptSubtotal').textContent = `GH₵ ${subtotal.toFixed(2)}`;
+  
+  if (discount) {
+    document.getElementById('receiptDiscountRow').style.display = 'flex';
+    document.getElementById('receiptDiscount').textContent = `-GH₵ ${discountAmount.toFixed(2)}`;
+  } else {
+    document.getElementById('receiptDiscountRow').style.display = 'none';
+  }
+  
+  document.getElementById('receiptTax').textContent = `GH₵ ${tax.toFixed(2)}`;
+  document.getElementById('receiptDelivery').textContent = `GH₵ ${DELIVERY_FEE.toFixed(2)}`;
+  document.getElementById('receiptTotal').textContent = `GH₵ ${total.toFixed(2)}`;
+}
+
+function closeSuccessModal() {
+  document.getElementById('successModal').classList.remove('active');
+  window.location.href = 'index.html';
+}
+
+function showError(message) {
+  const toast = document.getElementById('errorToast');
+  document.getElementById('errorMessage').textContent = message;
+  toast.classList.add('show');
+  setTimeout(() => toast.classList.remove('show'), 3000);
+}
+</script>
+
+<!-- Backend Modules -->
+<script src="config.js"></script>
+<script src="models/order.model.js"></script>
+<script src="models/promotion.model.js"></script>
+<script src="supabase.js"></script>
+</body>
+</html>
